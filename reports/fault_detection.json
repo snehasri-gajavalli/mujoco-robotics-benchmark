@@ -1,0 +1,30 @@
+{
+  "faults_injected": 100,
+  "faults_detected": 100,
+  "detection_rate": 1.0,
+  "clean_data_failed_checks": [],
+  "per_kind": {
+    "missing_values": {
+      "injected": 20,
+      "detected": 20
+    },
+    "nan_values": {
+      "injected": 20,
+      "detected": 20
+    },
+    "invalid_timestamps": {
+      "injected": 20,
+      "detected": 20
+    },
+    "sampling_rate": {
+      "injected": 20,
+      "detected": 20
+    },
+    "unit_inconsistency": {
+      "injected": 20,
+      "detected": 20
+    }
+  },
+  "missed": [],
+  "dataset_version": "v1"
+}

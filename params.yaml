@@ -1,0 +1,42 @@
+# Single source of truth for the benchmark. DVC tracks these keys as stage params.
+global:
+  base_seed: 20260101
+  seeds: [0, 1, 2, 3, 4]            # 5 random seeds per (task, controller) configuration
+  tasks: [reach, push, pick_place]  # 3 manipulation tasks
+  controllers: [dls_resolved_rate, jacobian_transpose, ik_joint_pd]  # 3 controller variants
+
+sim:
+  backend: auto        # auto | mujoco | kinematic   (auto -> mujoco if importable)
+  timestep: 0.004      # physics step [s]
+  frame_skip: 5        # control period = timestep * frame_skip = 0.02 s (50 Hz)
+
+validation:
+  dt_rel_tol: 0.02            # median sampling period must be within 2% of nominal
+  dt_max_rel_dev: 0.05        # no single sample gap may deviate more than 5%
+  joint_limit_tol: 1.0e-3     # rad
+  max_joint_speed: 3.0        # rad/s (physical upper bound for the arm)
+  vel_consistency_tol: 0.10   # rad/s, median |qd - finite_diff(q)| per episode
+  fk_tol: 2.0e-3              # m, |FK(q) - logged ee position|
+  obj_jump_tol: 0.05          # m per control step
+
+release_names: [v1, v2, v3]   # >= 3 dataset versions
+
+releases:
+  v1:
+    description: Nominal conditions, noise-free actuation.
+    episodes_per_seed: 7        # 3 tasks x 3 controllers x 5 seeds x 7 = 315 episodes
+    action_noise_std: 0.0
+    cube_friction: 0.6
+    workspace_scale: 1.0
+  v2:
+    description: Actuation noise and higher cube friction.
+    episodes_per_seed: 7
+    action_noise_std: 0.01
+    cube_friction: 0.9
+    workspace_scale: 1.0
+  v3:
+    description: Larger workspace, more noise, more episodes.
+    episodes_per_seed: 8        # 360 episodes
+    action_noise_std: 0.02
+    cube_friction: 0.9
+    workspace_scale: 1.15

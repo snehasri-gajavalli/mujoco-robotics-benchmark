@@ -1,0 +1,15 @@
+{
+  "dataset_version": "v1",
+  "dataset_snapshot_id": "5f2f7068e9681ce7276e011087651ac07088c10a8853d1ede9fa56322d74603d",
+  "n_episodes": 315,
+  "overall_success_rate": 0.6126984126984127,
+  "reach.dls_resolved_rate.success_rate": 1.0,
+  "reach.jacobian_transpose.success_rate": 0.4857142857142857,
+  "reach.ik_joint_pd.success_rate": 1.0,
+  "push.dls_resolved_rate.success_rate": 0.6571428571428571,
+  "push.jacobian_transpose.success_rate": 0.0,
+  "push.ik_joint_pd.success_rate": 0.11428571428571428,
+  "pick_place.dls_resolved_rate.success_rate": 1.0,
+  "pick_place.jacobian_transpose.success_rate": 0.2571428571428571,
+  "pick_place.ik_joint_pd.success_rate": 1.0
+}

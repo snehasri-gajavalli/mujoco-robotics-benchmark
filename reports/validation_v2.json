@@ -1,0 +1,88 @@
+{
+  "dataset_version": "v2",
+  "checksum_problems": 0,
+  "checks_total": 16,
+  "checks_passed": 16,
+  "checks": {
+    "required_columns": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "no_missing_values": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "numeric_dtypes": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "finite_values": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "step_index_contiguous": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "timestamps_valid": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "sampling_rate": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "joint_position_limits": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "joint_velocity_bounds": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "velocity_consistency": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "action_bounds": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "ee_fk_consistency": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "workspace_bounds": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "state_continuity": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "object_continuity": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    },
+    "episode_metadata_consistency": {
+      "passed": true,
+      "violations": 0,
+      "detail": ""
+    }
+  }
+}

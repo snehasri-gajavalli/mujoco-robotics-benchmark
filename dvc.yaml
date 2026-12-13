@@ -1,0 +1,63 @@
+# Reproduce everything with:  dvc repro        (inspect lineage:  dvc dag)
+# `foreach` fans each stage out over params.yaml -> release_names (v1, v2, v3).
+stages:
+  collect:
+    foreach: ${release_names}
+    do:
+      cmd: python -m mjbench collect --version ${item}
+      deps:
+        - mjbench
+      params:
+        - global
+        - sim
+        - releases.${item}
+      outs:
+        - data/${item}            # trajectories.csv, episodes.csv, manifest.json (SHA-256)
+
+  validate:
+    foreach: ${release_names}
+    do:
+      cmd: python -m mjbench validate --version ${item}
+      deps:
+        - mjbench/validation
+        - data/${item}
+      params:
+        - validation
+        - sim
+      metrics:
+        - reports/validation_${item}.json:
+            cache: false
+
+  evaluate:
+    foreach: ${release_names}
+    do:
+      cmd: python -m mjbench evaluate --version ${item}
+      deps:
+        - mjbench/evaluate.py
+        - data/${item}
+      outs:
+        - results/${item}/episode_metrics.csv
+        - results/${item}/summary.csv
+      metrics:
+        - results/${item}/metrics.json:
+            cache: false
+
+  fault_injection:
+    cmd: python -m mjbench fault-eval --version v1
+    deps:
+      - mjbench/validation
+      - data/v1
+    params:
+      - validation
+    metrics:
+      - reports/fault_detection.json:
+          cache: false
+
+  aggregate:
+    cmd: python -m mjbench aggregate
+    deps:
+      - results/v1/summary.csv
+      - results/v2/summary.csv
+      - results/v3/summary.csv
+    outs:
+      - results/benchmark_summary.csv
